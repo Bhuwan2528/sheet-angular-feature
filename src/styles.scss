@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+/* Toast Container */
+.toast-container .ngx-toastr {
+  width: 340px !important;
+  padding: 18px 20px 18px 55px !important;
+
+  border-radius: 12px !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12) !important;
+
+  font-family: Arial, sans-serif !important;
+  opacity: 1 !important;
+
+  background-position: 18px center !important;
+  background-size: 22px !important;
+}
+
+/* Success Toast */
+.toast-success {
+  background-color: #ffffff !important;
+  color: #242424 !important;
+
+  border-left: 4px solid #22a06b !important;
+}
+
+/* Error Toast */
+.toast-error {
+  background-color: #ffffff !important;
+  color: #242424 !important;
+
+  border-left: 4px solid #dc4545 !important;
+}
+
+/* Warning Toast */
+.toast-warning {
+  background-color: #ffffff !important;
+  color: #242424 !important;
+
+  border-left: 4px solid #e5a323 !important;
+}
+
+/* Info Toast */
+.toast-info {
+  background-color: #ffffff !important;
+  color: #242424 !important;
+
+  border-left: 4px solid #4385d7 !important;
+}
+
+/* Title */
+.toast-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  margin-bottom: 5px !important;
+}
+
+/* Message */
+.toast-message {
+  font-size: 12px !important;
+  color: #777777 !important;
+  line-height: 1.5 !important;
+}
+
+/* Close Button */
+.toast-close-button {
+  color: #555555 !important;
+  opacity: 0.6 !important;
+  font-size: 18px !important;
+}

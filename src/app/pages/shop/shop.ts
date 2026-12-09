@@ -1,12 +1,13 @@
 
 import { Component, OnInit, signal } from '@angular/core';
-import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
+import { ProductService } from '../../services/product.service';
+import { Product } from '../../models/product.model';
+import { ProductCardComponent } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-shop',
   standalone: true,
-  imports: [],
+  imports: [ProductCardComponent],
   templateUrl: './shop.html',
   styleUrl: './shop.scss'
 })

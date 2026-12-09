@@ -1,0 +1,37 @@
+<nav class="navbar">
+
+  <div class="navbar-container">
+
+    <!-- Brand -->
+    <a class="brand" routerLink="/shop">
+
+      <span class="brand-icon">
+        <i class="fa-solid fa-table-cells-large"></i>
+      </span>
+
+      <span class="brand-name">Google Sheets</span>
+
+    </a>
+
+    <!-- Cart -->
+    <div class="navbar-actions">
+
+      <button
+        class="cart-button"
+        type="button"
+        routerLink="/cart"
+        aria-label="Shopping cart">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        <span class="cart-badge">
+          {{ cartService.cartCount() }}
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

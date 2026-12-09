@@ -174,46 +174,9 @@
 
           @for (product of products(); track product.id) {
 
-            <article class="product-card">
-
-              <div class="product-image">
-
-                <img
-                  [src]="product.image"
-                  [alt]="product.name"
-                  loading="lazy">
-
-                <span class="product-category">
-                  {{ product.category }}
-                </span>
-
-                <button
-                  class="wishlist-btn"
-                  type="button"
-                  aria-label="Add to wishlist">
-                  ♡
-                </button>
-
-              </div>
-
-
-              <div class="product-info">
-
-                <h3>{{ product.name }}</h3>
-
-                <p>{{ product.description }}</p>
-
-                <div class="product-price">
-
-                  <strong>₹{{ product.price }}</strong>
-
-                  <del>₹{{ product.originalPrice }}</del>
-
-                </div>
-
-              </div>
-
-            </article>
+            <app-product-card
+            [product]="product">
+            </app-product-card>
 
           }
 
