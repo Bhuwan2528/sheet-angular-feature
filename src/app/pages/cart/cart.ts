@@ -34,6 +34,7 @@ export class CartComponent {
   cartService = inject(CartService);
 
   private platformId = inject(PLATFORM_ID);
+  private generatedOrderIds = new Set<string>();
 
   cartItems = this.cartService.cartItems;
   cartTotal = this.cartService.cartTotal;
@@ -189,6 +190,8 @@ export class CartComponent {
 
   private sendOrderToWhatsApp(details: UserDetails): void {
 
+    const orderId = this.generateOrderId();
+
     if (!isPlatformBrowser(this.platformId)) return;
 
     const items = this.cartItems();
@@ -253,6 +256,7 @@ export class CartComponent {
       '🛍️ *Website | NEW ORDER REQUEST*',
 
       '━━━━━━━━━━━━━━━━━━━━',
+      `🆔 *Order ID:* ${orderId}`,
 
       `📅 *Order Date:* ${orderDate}`,
 
@@ -319,6 +323,97 @@ export class CartComponent {
       window.location.href = url;
 
     }
+
+  }
+
+  // ==================================
+  // GENERATE UNIQUE ORDER ID
+  // ==================================
+
+  private generateOrderId(): string {
+
+    const storageKey = 'vybe_used_order_ids';
+
+    let storedIds: string[] = [];
+
+    try {
+
+      const savedIds = localStorage.getItem(storageKey);
+
+      if (savedIds) {
+
+        const parsed: unknown = JSON.parse(savedIds);
+
+        if (Array.isArray(parsed)) {
+
+          storedIds = parsed.filter(
+            (id): id is string =>
+              typeof id === 'string' &&
+              /^OID-\d{6}$/.test(id)
+          );
+
+        }
+
+      }
+
+    } catch {
+
+      storedIds = [];
+
+    }
+
+    // Combine previously saved IDs and current session IDs
+    const usedIds = new Set([
+      ...storedIds,
+      ...this.generatedOrderIds
+    ]);
+
+    let orderId = '';
+
+    // Generate random unique 6-digit ID
+    for (let attempt = 0; attempt < 100; attempt++) {
+
+      const randomValues = new Uint32Array(1);
+
+      window.crypto.getRandomValues(randomValues);
+
+      const randomNumber = 100000 + (randomValues[0] % 900000);
+
+      const candidate = `OID-${randomNumber}`;
+
+      if (!usedIds.has(candidate)) {
+
+        orderId = candidate;
+        break;
+
+      }
+
+    }
+
+    if (!orderId) {
+      throw new Error('Unable to generate a unique order ID.');
+    }
+
+    // Maintain current session history
+    this.generatedOrderIds.add(orderId);
+
+    // Save generated IDs in LocalStorage
+    usedIds.add(orderId);
+
+    try {
+
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify([...usedIds])
+      );
+
+    } catch (error) {
+
+      console.warn('Unable to persist order ID history:', error);
+
+    }
+
+    return orderId;
 
   }
 
