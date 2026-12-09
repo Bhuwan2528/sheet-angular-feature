@@ -1,0 +1,212 @@
+
+@if (isOpen) {
+
+  <div
+    class="modal-overlay"
+    (click)="closeOnBackdrop($event)">
+
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkout-title">
+
+      <!-- Header -->
+      <div class="modal-header">
+
+        <div class="header-content">
+
+          <span class="eyebrow">Website CHECKOUT</span>
+
+          <h2 id="checkout-title">
+            Delivery Information
+          </h2>
+
+          <p>
+            Enter your details to continue with your order.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-btn"
+          aria-label="Close popup"
+          (click)="closeModal()">
+
+          &times;
+
+        </button>
+
+      </div>
+
+
+      <!-- Form -->
+      <form
+        [formGroup]="userForm"
+        (ngSubmit)="saveDetails()">
+
+        <div class="form-grid">
+
+          <!-- Full Name -->
+          <div class="form-group">
+
+            <label for="fullName">
+              Full Name
+            </label>
+
+            <input
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name">
+
+            @if (
+              userForm.controls.fullName.touched &&
+              userForm.controls.fullName.invalid
+            ) {
+
+              <small class="error">
+                Please enter at least 2 characters.
+              </small>
+
+            }
+
+          </div>
+
+
+          <!-- Mobile -->
+          <div class="form-group">
+
+            <label for="mobile">
+              Mobile Number
+            </label>
+
+            <input
+              id="mobile"
+              type="tel"
+              formControlName="mobile"
+              placeholder="10 digit mobile number"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="tel">
+
+            @if (
+              userForm.controls.mobile.touched &&
+              userForm.controls.mobile.invalid
+            ) {
+
+              <small class="error">
+                Enter a valid 10-digit mobile number.
+              </small>
+
+            }
+
+          </div>
+
+
+          <!-- Email -->
+          <div class="form-group full-width">
+
+            <label for="email">
+              Email Address
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="example@gmail.com"
+              autocomplete="email">
+
+            @if (
+              userForm.controls.email.touched &&
+              userForm.controls.email.invalid
+            ) {
+
+              <small class="error">
+                Please enter a valid email address.
+              </small>
+
+            }
+
+          </div>
+
+
+          <!-- Address -->
+          <div class="form-group full-width">
+
+            <label for="address">
+              Complete Delivery Address
+            </label>
+
+            <textarea
+              id="address"
+              rows="3"
+              formControlName="address"
+              placeholder="House no., Street, Area, City, State and PIN Code"
+              autocomplete="street-address">
+            </textarea>
+
+            @if (
+              userForm.controls.address.touched &&
+              userForm.controls.address.invalid
+            ) {
+
+              <small class="error">
+                Please enter your complete address (minimum 10 characters).
+              </small>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- Storage Error -->
+        @if (saveError) {
+
+          <p class="error save-error">
+            {{ saveError }}
+          </p>
+
+        }
+
+
+        <!-- Footer -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeModal()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn">
+
+            Save & Continue
+
+          </button>
+
+        </div>
+
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          Your details will be saved on this device.
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+}

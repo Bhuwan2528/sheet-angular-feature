@@ -22,10 +22,10 @@ export class ProductCardComponent {
 
     this.cartService.addToCart(this.product);
 
-    this.toastr.success(
-      'Product successfully added to cart!',
-      'Added to Cart'
-    );
+    // this.toastr.success(
+    //   'Product successfully added to cart!',
+    //   'Added to Cart'
+    // );
 
   }
 

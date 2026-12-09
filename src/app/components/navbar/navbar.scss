@@ -8,8 +8,11 @@
   height: 76px;
   background: #ffffff;
   border-bottom: 1px solid #eeeeee;
-  position: relative;
   z-index: 100;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 4px 0px 8px rgba(0, 0, 0, 0.188);
 }
 
 .navbar-container {
